@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head>
+  
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design an Auto-Playing Image Slider with JS</title>
+    <style>
+        body { margin: 0; padding: 0; background: #111; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: 'Poppins', sans-serif; }
+        .auto-slider-container {
+          position: relative;
+          width: 100%;
+          max-width: 900px;
+          height: 500px;
+          border-radius: 20px;
+          overflow: hidden;
+          box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+          background-color: #222;
+        }
+        .progress-bar {
+          position: absolute;
+          top: 0; left: 0;
+          width: 100%; height: 5px;
+          background: rgba(255,255,255,0.2);
+          z-index: 10;
+        }
+        .progress-fill {
+          height: 100%;
+          width: 0;
+          background: #ff5e62;
+          transition: width 0.1s linear;
+        }
+        .slides { width: 100%; height: 100%; position: relative; }
+        .auto-slide {
+          position: absolute;
+          top: 0; left: 0;
+          width: 100%; height: 100%;
+          opacity: 0;
+          transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+          transform: scale(1.05);
+        }
+        .auto-slide.active { opacity: 1; transform: scale(1); z-index: 2; }
+        .auto-slide img {
+          width: 100%; height: 100%;
+          object-fit: cover;
+          filter: brightness(0.7);
+        }
+        .title {
+          position: absolute;
+          top: 50%; left: 50%;
+          transform: translate(-50%, -50%);
+          color: white;
+          font-size: 3rem;
+          font-weight: 700;
+          text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+          text-align: center;
+          opacity: 0;
+          transition: 0.5s 0.3s ease;
+        }
+        .auto-slide.active .title {
+          opacity: 1;
+          transform: translate(-50%, -40%);
+        }
+        @media(max-width: 768px) {
+          .title { font-size: 1.8rem; }
+          .auto-slider-container { height: 350px; border-radius: 0; }
+        }
+    </style>
+
+            <meta name="description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="robots" content="index, follow">
+            <meta property="og:title" content="Design an Auto-Playing Image Slider with JS">
+            <meta property="og:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta property="og:image" content="https://codescompiler.com/images/posts/design-an-auto-playing-image-slider-with-js-3.png">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="Design an Auto-Playing Image Slider with JS">
+            <meta name="twitter:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="twitter:image" content="https://codescompiler.com/images/posts/design-an-auto-playing-image-slider-with-js-3.png">
+          </head>
+<body>
+
+<!-- ── CODESCOMPILER DEMO HEADER ── -->
+<style>
+  #cc-demo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    background: #1a1b26;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999999;
+  }
+  #cc-demo-header a { text-decoration: none; color: white; }
+  .cc-logo { font-size: 14px; font-weight: 900; }
+  .cc-logo span { color: #04aa6d; }
+  .cc-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.12); margin: 0 12px; }
+  .cc-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.65); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-actions { display: flex; gap: 8px; }
+  .cc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: rgba(255,255,255,0.7);
+  }
+  .cc-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+  .cc-btn svg { width: 14px; height: 14px; }
+  @media (max-width: 600px) {
+    .cc-title { display: none; }
+    .cc-btn span { display: none; }
+  }
+</style>
+<header id="cc-demo-header">
+  <div style="display: flex; align-items: center; overflow: hidden;">
+    <a href="https://codescompiler.com" class="cc-logo" target="_blank" rel="dofollow"><span>Codes</span>Compiler</a>
+    <div class="cc-sep"></div>
+    <h1 class="cc-title" title="Design an Auto-Playing Image Slider with JS" style="margin: 0; font-size: 13px; font-weight: 600;">📺 Design an Auto-Playing Image Slider with JS</h1>
+  </div>
+  <div class="cc-actions">
+    <a href="https://codescompiler.com/blog/design-an-auto-playing-image-slider-with-js-3" class="cc-btn" target="_blank" rel="dofollow" title="Read the full post">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+      <span>Back to Post</span>
+    </a>
+    <a href="index.html" class="cc-btn" target="_blank" download="design-an-auto-playing-image-slider-with-js-3.html" title="Download source file">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+      <span>Download</span>
+    </a>
+    <button onclick="document.getElementById('cc-demo-header').style.display='none'" class="cc-btn" title="Hide header for fullscreen view">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      <span>Fullscreen</span>
+    </button>
+  </div>
+</header>
+<!-- ================================== -->
+
+    <div class="auto-slider-container" id="auto-slider">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+      <div class="slides">
+        <div class="slide auto-slide active">
+          <img src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Nature 1">
+          <h2 class="title">Explore The World</h2>
+        </div>
+        <div class="slide auto-slide">
+          <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Nature 2">
+          <h2 class="title">Discover Nature</h2>
+        </div>
+        <div class="slide auto-slide">
+          <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Nature 3">
+          <h2 class="title">Find Peace</h2>
+        </div>
+      </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.auto-slide');
+            const progressFill = document.getElementById('progress');
+            if(!slides.length || !progressFill) return;
+
+            let currentIndex = 0;
+            let progress = 0;
+            const intervalTime = 5000;
+            const tickRate = 50;
+            const step = (tickRate / intervalTime) * 100;
+
+            function nextSlide() {
+                slides[currentIndex].classList.remove('active');
+                currentIndex = (currentIndex + 1) % slides.length;
+                slides[currentIndex].classList.add('active');
+                progress = 0;
+            }
+
+            function runSlider() {
+                setInterval(() => {
+                    progress += step;
+                    progressFill.style.width = `${progress}%`;
+                    
+                    if (progress >= 100) {
+                        nextSlide();
+                    }
+                }, tickRate);
+            }
+
+            slides[currentIndex].classList.add('active');
+            runSlider();
+        });
+    </script>
+
+</body></html>
